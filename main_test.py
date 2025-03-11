@@ -10,10 +10,15 @@ sys.path.append('../..')
 # import panel as pn  # GUI
 # pn.extension()
 # Load the .env file so OPENAI_API_KEY is in your environment
-_ = load_dotenv(find_dotenv())
-openai.api_key = os.environ.get("OPENAI_API_KEY")
+load_dotenv(find_dotenv())
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-OPENAI_API_KEY = "REMOVED-OPENAI-KEY"
+# Set OpenAI's global API key securely
+openai.api_key = OPENAI_API_KEY
+
+# Verify key loaded correctly (optional, recommended for debug)
+assert OPENAI_API_KEY is not None, "API key not loaded. Check your .env file."
+
 #%%
 import datetime
 current_date = datetime.datetime.now().date()

@@ -1,6 +1,8 @@
+#%%
 import os
 import sys
 import datetime
+import openai
 from dotenv import load_dotenv, find_dotenv
 from langchain.document_loaders import UnstructuredMarkdownLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
@@ -13,9 +15,11 @@ from langchain.chains import ConversationalRetrievalChain
 
 # Load environment
 load_dotenv(find_dotenv())
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
-OPENAI_API_KEY = "REMOVED-OPENAI-KEY"
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+# OPENAI_API_KEY = "REMOVED-OPENAI-KEY"
+# openai.api_key = OPENAI_API_KEY
 
+#%%
 # LLM model selection
 # llm_name = "gpt-4-turbo"  # or "gpt-3.5-turbo"
 llm_name = "gpt-3.5-turbo"
@@ -100,3 +104,5 @@ while True:
     response = qa.invoke({"question": question})
     answer = response['answer']
     print(NEON_GREEN + f"\nAssistant: {answer}" + RESET_COLOR)
+
+# %%
